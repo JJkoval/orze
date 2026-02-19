@@ -29,11 +29,11 @@ function liczOrzeczenie()
   var dataOrz;
   var data57i5 = dodaj(dataUr, 690); //ma być 57.5 czyli 690 miesięcy
 
-  if (data57i5>=dataBa){
+  if (data57i5.isSameOrAfter(dataBa)){
     dataOrz = dodaj(dataBa, 60);
     }
 
-  else if  ((data57i5<dataBa) && (dodaj(dataUr, 720)>=dataBa)){
+  else if  (data57i5.isBefore(dataBa) && dodaj(dataUr, 720).isSameOrAfter(dataBa)){
     dataOrz = dodaj(dataUr, 750);
     }
 
