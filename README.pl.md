@@ -15,8 +15,8 @@ Poprawność obliczeń i ich zgodność z aktualnymi przepisami nie zostały nie
 ## Uruchomienie i obsługa
 
 1. Otwórz plik [index.html](index.html) z lokalnej kopii repozytorium w przeglądarce z włączoną obsługą JavaScript. Strona pobiera zewnętrzne biblioteki przez internet.
-2. Ustaw datę urodzenia i datę badania za pomocą pól wyboru daty lub pól tekstowych w formacie `RRRRMMDD`. Sprawdź obie daty przed obliczeniem.
-3. Kliknij **Licz**, aby wyświetlić datę końca ważności. Po zmianie którejkolwiek z dat kliknij ponownie.
+2. Ustaw datę urodzenia i datę badania za pomocą pól wyboru daty lub pól tekstowych w formacie `RRRRMMDD`. Pola tekstowe pokazują daty domyślne i aktualizują się po zmianie dat w polach wyboru. Dla lat powyżej 9999 użyj pola wyboru daty. Odpowiadające mu pole tekstowe pozostanie puste. Sprawdź obie daty przed obliczeniem.
+3. Kliknij **Licz**. Obie daty muszą być poprawne, a data badania nie może być wcześniejsza niż data urodzenia. Jeśli pojawi się komunikat, popraw wskazaną datę i kliknij ponownie **Licz**. Zmiana którejkolwiek daty usuwa poprzedni wynik.
 
 ## Zamierzone zasady ważności
 
@@ -43,7 +43,6 @@ Dla kierowcy urodzonego 15 stycznia 1964 r. i badanego 15 stycznia 2022 r. stand
 
 Orze to statyczna strona w HTML, CSS i JavaScript. Działa w przeglądarce bez budowania projektu ani zaplecza serwerowego, pobiera Bootstrap 4.3.1 do stylowania i używa Moment.js do odczytu i obliczania dat. Adres biblioteki Moment.js nie określa jej wersji. Struktura strony znajduje się w pliku [index.html](index.html), style w pliku [css/style.css](css/style.css), a logika w pliku [js/script.js](js/script.js).
 
-- Brakujące lub niespójne daty mogą dać pozornie wiarygodny termin. Po zmianie daty poprzedni wynik pozostaje widoczny do ponownego obliczenia.
 - W dniu 60. urodzin obecny kalkulator nadal stosuje regułę przejściową. Wyświetlana data może odbiegać od zamierzonego wyniku zależnie od konwencji przyjętej dla osób urodzonych 29 lutego. Zasady dla końca miesiąca i 29 lutego wymagają doprecyzowania.
 
 ## Licencja

@@ -15,8 +15,8 @@ The accuracy of the calculations and their compliance with current legislation h
 ## Run and use Orze
 
 1. Open [index.html](index.html) from a local copy of the repository in a browser with JavaScript enabled. The page loads its external dependencies over the internet.
-2. Set the birth and examination dates using the date pickers or the compact text fields (`YYYYMMDD`). Check both dates before calculating.
-3. Select **Licz** (Calculate) to display the expiry date. Select it again after changing either date.
+2. Set the birth and examination dates using the date pickers or the compact text fields (`YYYYMMDD`). The text fields show the default dates and update when you edit the pickers. Years above 9999 can be entered in the picker and leave the text field blank. Check both dates before calculating.
+3. Select **Licz** (Calculate). Both dates must be valid, and the examination cannot be before birth. If the calculator displays a message, correct the indicated date and select **Licz** again. Editing either date clears the previous result.
 
 ## Intended validity rules
 
@@ -43,7 +43,6 @@ For example, a driver born on 15 January 1964 and examined on 15 January 2022 wo
 
 Orze is a static HTML, CSS, and JavaScript page. It runs in the browser without a build step or a backend, loads Bootstrap 4.3.1 for styling, and uses Moment.js for date parsing and arithmetic. The Moment.js URL is unversioned. The markup is in [index.html](index.html), the styles are in [css/style.css](css/style.css), and the logic is in [js/script.js](js/script.js).
 
-- Missing or inconsistent dates can produce a plausible-looking expiry. Editing a date leaves the previous result visible until you calculate again.
 - On the exact 60th birthday, the current calculation still uses the transitional branch. The displayed date can differ from the intended result depending on the birthday convention for drivers born on February 29. Month-end arithmetic and the treatment of February 29 still require clarification.
 
 ## License
