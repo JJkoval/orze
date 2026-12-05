@@ -14,8 +14,8 @@ Poprawność obliczeń i ich zgodność z aktualnymi przepisami nie zostały nie
 
 ## Uruchomienie i obsługa
 
-1. Otwórz plik [index.html](index.html) z lokalnej kopii repozytorium w przeglądarce z włączoną obsługą JavaScript. Strona pobiera zewnętrzne biblioteki przez internet.
-2. Ustaw datę urodzenia i datę badania za pomocą pól wyboru daty lub pól tekstowych w formacie `RRRRMMDD`. Pola tekstowe pokazują daty domyślne i aktualizują się po zmianie dat w polach wyboru. Dla lat powyżej 9999 użyj pola wyboru daty. Odpowiadające mu pole tekstowe pozostanie puste. Sprawdź obie daty przed obliczeniem.
+1. Otwórz plik [index.html](index.html) z lokalnej kopii repozytorium w przeglądarce z włączoną obsługą JavaScript. Obliczenia odbywają się lokalnie. Strona pobiera arkusz stylów Bootstrap przez internet.
+2. Ustaw datę urodzenia i datę badania za pomocą pól wyboru daty przeglądarki lub pól tekstowych w formacie `RRRRMMDD`. Początkowa data badania to bieżąca data w strefie czasowej przeglądarki, a data urodzenia jest o 690 miesięcy kalendarzowych wcześniejsza. Pola wyboru przyjmują daty od `0001-01-01` do `275760-09-13` w granicach obsługiwanych przez przeglądarkę. Pola tekstowe przyjmują lata od 0001 do 9999 i pozostają puste po wybraniu późniejszego roku.
 3. Kliknij **Licz**. Obie daty muszą być poprawne, a data badania nie może być wcześniejsza niż data urodzenia. Jeśli pojawi się komunikat, popraw wskazaną datę i kliknij ponownie **Licz**. Zmiana którejkolwiek daty usuwa poprzedni wynik.
 
 ## Zamierzone zasady ważności
@@ -25,6 +25,8 @@ Poniższe przykłady i zasady opisują model obliczeń, który Orze ma ilustrowa
 Standardowy okres ważności wynosi **60 miesięcy kalendarzowych** od daty badania. Jeśli badanie odbyło się **przed 60. urodzinami kierowcy**, ważność kończy się w standardowym terminie albo w dniu, w którym kierowca osiąga wiek **62 lat i 6 miesięcy**, zależnie od tego, który termin przypada wcześniej. Ta reguła przejściowa skraca ważność orzeczenia tylko wtedy, gdy standardowy termin przypada po osiągnięciu tego wieku.
 
 Jeśli badanie odbyło się **w dniu 60. urodzin lub później**, okres ważności wynosi **30 miesięcy kalendarzowych** od daty badania. Ograniczenie wynikające z reguły przejściowej dotyczy tylko badań przeprowadzonych przed tymi urodzinami.
+
+Przy dodawaniu miesięcy kalendarzowych kalkulator zachowuje numer dnia, jeśli taki dzień istnieje w miesiącu docelowym. W przeciwnym razie wybiera ostatni dzień tego miesiąca. W tym modelu 60. urodziny osoby urodzonej 29 lutego przypadają 28 lutego, jeśli rok, w którym przypadają 60. urodziny, nie jest przestępny. Granica reguły przejściowej przypada 30 miesięcy po tak wyznaczonych 60. urodzinach. Kalkulator wyświetla dzień, miesiąc i rok końca ważności, który może wykraczać poza zakres pól wyboru daty.
 
 | Dokładny wiek w dniu badania | Zamierzony okres ważności |
 | --- | ---: |
@@ -39,14 +41,14 @@ Jeśli badanie odbyło się **w dniu 60. urodzin lub później**, okres ważnoś
 
 Dla kierowcy urodzonego 15 stycznia 1964 r. i badanego 15 stycznia 2022 r. standardowy pięcioletni okres ważności zakończyłby się 15 stycznia 2027 r. Reguła przejściowa skraca ważność do 54 miesięcy, czyli do 15 lipca 2026 r.
 
-## Implementacja i ograniczenia
+## Implementacja i testy
 
-Orze to statyczna strona w HTML, CSS i JavaScript. Działa w przeglądarce bez budowania projektu ani zaplecza serwerowego, pobiera Bootstrap 4.3.1 do stylowania i używa Moment.js do odczytu i obliczania dat. Adres biblioteki Moment.js nie określa jej wersji. Struktura strony znajduje się w pliku [index.html](index.html), style w pliku [css/style.css](css/style.css), a logika w pliku [js/script.js](js/script.js).
+Orze to statyczna strona w HTML, CSS i JavaScript, która działa bez budowania projektu i bez zaplecza serwerowego. Plik [js/expiry.js](js/expiry.js) obsługuje daty kalendarza gregoriańskiego i oblicza koniec ważności. Plik [js/script.js](js/script.js) łączy obliczenia z formularzem.
 
-- W dniu 60. urodzin obecny kalkulator nadal stosuje regułę przejściową. Wyświetlana data może odbiegać od zamierzonego wyniku zależnie od konwencji przyjętej dla osób urodzonych 29 lutego. Zasady dla końca miesiąca i 29 lutego wymagają doprecyzowania.
+Testy obliczeń uruchomisz z katalogu repozytorium poleceniem `node --test test/expiry.test.cjs`.
 
 ## Licencja
 
 Oryginalny kod i dokumentacja Orze są dostępne na [licencji MIT](LICENSE). Informacje o przeznaczeniu opisują cel kalkulatora i zakres jego przydatności. Zasady ponownego wykorzystania kodu i dokumentacji Orze określa licencja MIT.
 
-Orze wczytuje [arkusz stylów Bootstrap 4.3.1](https://github.com/twbs/bootstrap/blob/v4.3.1/LICENSE) oraz [Moment.js z wersjami językowymi](https://github.com/moment/moment/blob/develop/LICENSE) z zewnętrznych adresów. Biblioteki te podlegają własnym licencjom MIT.
+Orze wczytuje [arkusz stylów Bootstrap 4.3.1](https://github.com/twbs/bootstrap/blob/v4.3.1/LICENSE) z zewnętrznego adresu. Bootstrap jest dostępny na licencji MIT.

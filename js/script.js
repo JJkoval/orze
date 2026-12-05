@@ -1,7 +1,16 @@
-document.getElementById('dataBadania').valueAsDate = moment().toDate();
-document.getElementById('dataUrodzenia').valueAsDate = moment().subtract(690, 'months').toDate(); //poprawiona data urodzin na 57i5
-kopiujDateDoTekstu('dataUrodzenia');
-kopiujDateDoTekstu('dataBadania');
+function dopelnijZerami(liczba, dlugosc) {
+  return String(liczba).padStart(dlugosc, '0');
+}
+
+function sformatujDatePola({ year, month, day }) {
+  return `${dopelnijZerami(year, 4)}-${dopelnijZerami(month, 2)}-${dopelnijZerami(day, 2)}`;
+}
+
+function ustawDateDomyslna(id, data) {
+  const wartosc = sformatujDatePola(data);
+  document.getElementById(id).value = OrzeExpiry.parsePickerDate(wartosc) ? wartosc : '';
+  kopiujDateDoTekstu(id);
+}
 
 function czyscWynik() {
   document.getElementById('dataDo').textContent = '';
@@ -12,18 +21,20 @@ function przepiszDate(id) {
   czyscWynik();
   const pole = document.getElementById(id);
   const tekst = document.getElementById(id + '-txt').value;
-  const data = moment.utc(tekst, 'YYYYMMDD', true);
-  pole.value = '';
-  if (data.isValid()) {
-    pole.valueAsDate = data.toDate();
-  }
+  const fragmenty = /^(\d{4})(\d{2})(\d{2})$/.exec(tekst);
+  const wartosc = fragmenty ? fragmenty.slice(1).join('-') : '';
+  pole.value = OrzeExpiry.parsePickerDate(wartosc) ? wartosc : '';
+}
+
+function odczytajDatePola(id) {
+  const pole = document.getElementById(id);
+  return pole.validity.badInput ? null : OrzeExpiry.parsePickerDate(pole.value);
 }
 
 function kopiujDateDoTekstu(id) {
-  const pole = document.getElementById(id);
-  const data = pole.value;
+  const data = odczytajDatePola(id);
   document.getElementById(id + '-txt').value =
-    !pole.validity.badInput && /^\d{4}-\d{2}-\d{2}$/.test(data) ? data.replace(/-/g, '') : '';
+    data && data.year <= 9999 ? sformatujDatePola(data).replace(/-/g, '') : '';
 }
 
 function zmianaUr() {
@@ -45,9 +56,8 @@ function czyscBa() {
 }
 
 function odczytajDate(id, nazwa) {
-  const pole = document.getElementById(id);
-  const data = pole.value && !pole.validity.badInput ? moment(pole.value) : null;
-  if (data && data.isValid()) {
+  const data = odczytajDatePola(id);
+  if (data) {
     return data;
   }
 
@@ -58,13 +68,7 @@ function odczytajDate(id, nazwa) {
   return null;
 }
 
-function dodaj(a, b) {
-  var t=moment(a);
-  return   t.add(b, 'months');
-}
-
-function liczOrzeczenie()
-{
+function liczOrzeczenie() {
   czyscWynik();
   const dataUr = odczytajDate('dataUrodzenia', 'urodzenia');
   if (!dataUr) {
@@ -74,27 +78,18 @@ function liczOrzeczenie()
   if (!dataBa) {
     return;
   }
-  if (dataBa.isBefore(dataUr, 'day')) {
+  if (OrzeExpiry.compareDates(dataBa, dataUr) < 0) {
     document.getElementById('bladDaty').textContent =
       'Data badania nie może być wcześniejsza niż data urodzenia.';
     return;
   }
 
-  var dataOrz;
-  var data57i5 = dodaj(dataUr, 690); //ma być 57.5 czyli 690 miesięcy
-
-  if (data57i5.isSameOrAfter(dataBa)){
-    dataOrz = dodaj(dataBa, 60);
-    }
-
-  else if  (data57i5.isBefore(dataBa) && dodaj(dataUr, 720).isSameOrAfter(dataBa)){
-    dataOrz = dodaj(dataUr, 750);
-    }
-
-  else {
-    dataOrz = dodaj(dataBa, 30)
-    }
-
-document.getElementById("dataDo").textContent = dataOrz.format('DD.MM.YYYY');
-
+  const { year, month, day } = OrzeExpiry.calculateExpiry(dataUr, dataBa);
+  document.getElementById('dataDo').textContent =
+    `${dopelnijZerami(day, 2)}.${dopelnijZerami(month, 2)}.${dopelnijZerami(year, 4)}`;
 }
+
+const teraz = new Date();
+const dzisiaj = { year: teraz.getFullYear(), month: teraz.getMonth() + 1, day: teraz.getDate() };
+ustawDateDomyslna('dataBadania', dzisiaj);
+ustawDateDomyslna('dataUrodzenia', OrzeExpiry.addCalendarMonths(dzisiaj, -690));
