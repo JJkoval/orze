@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="pl" dir="ltr">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,11 @@
   <body>
 
     <div class="form container">
+      <section class="mb-3" aria-labelledby="intended-use-label">
+        <p id="intended-use-label"><strong>Kalkulator edukacyjny</strong></p>
+        <p>Orze pomocniczo pokazuje, jak obliczać daty ważności orzeczeń psychologicznych kierowców w Polsce. Wynik nie ma charakteru urzędowego. Każdy wynik sprawdź niezależnie inną wiarygodną metodą. Nie wykorzystuj wyniku z Orze do ustalania dat wpisywanych do oficjalnych orzeczeń psychologicznych.</p>
+        <p><a href="https://github.com/jjkoval/orze/blob/master/README.pl.md#przeznaczenie-i-ograniczenia">Przeznaczenie i ograniczenia — dokumentacja Orze</a></p>
+      </section>
       <form>
       <div class="form-label-group row">
         <input class="dataPick col-5" type="date" id="dataUrodzenia" onchange="czyscUr()">

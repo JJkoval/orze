@@ -2,7 +2,15 @@
 
 # Orze
 
-Orze is a browser calculator for drivers who need to determine when their psychological examination certificate expires. It uses the driver's date of birth and examination date to display the expiry date in day, month, year order.
+Orze is an independent educational programming project. It demonstrates calendar calculations related to the validity periods of drivers’ psychological examination certificates in Poland. The browser calculator takes a driver’s birth date and examination date and displays a modeled expiry date in day, month, year order.
+
+## Intended use and limitations
+
+Orze is an auxiliary calculator for educational and informational use in the Polish context. It does not model requirements in other jurisdictions. It provides no psychological, medical or legal advice and has no official status or endorsement. It does not replace applicable legislation, professional expertise, independent calculations or the individual assessment of an authorized psychologist.
+
+Independently verify every result using another appropriate and reliable calculation method. Repeating the calculation in Orze does not count as independent verification. Do not treat Orze’s results as authoritative or use them to determine or enter dates in official psychological examination certificates.
+
+The accuracy of the calculations and their compliance with current legislation have not been independently established. The author gives no guarantee of accuracy, completeness, currency or fitness for a particular purpose. To the extent permitted by applicable law, the author disclaims liability for errors, incorrect results, reliance on the application and consequences of its use.
 
 ## Run and use Orze
 
@@ -11,6 +19,8 @@ Orze is a browser calculator for drivers who need to determine when their psycho
 3. Select **Licz** (Calculate) to display the expiry date. Select it again after changing either date.
 
 ## Intended validity rules
+
+The examples and rules below describe the calculation model Orze is intended to demonstrate.
 
 The standard validity period is **60 calendar months** from the examination. For a driver examined **before their 60th birthday**, the expiry is the earlier of that standard date and the date the driver reaches **62 years and 6 months**. This transitional rule shortens the certificate only when the standard expiry would exceed that age milestone.
 
@@ -35,4 +45,9 @@ Orze is a static HTML, CSS, and JavaScript page. It runs in the browser without 
 
 - Missing or inconsistent dates can produce a plausible-looking expiry. Editing a date leaves the previous result visible until you calculate again.
 - On the exact 60th birthday, the current calculation still uses the transitional branch. The displayed date can differ from the intended result depending on the birthday convention for drivers born on February 29. Month-end arithmetic and the treatment of February 29 still require clarification.
-- The rules above describe Orze's intended behavior. Regulatory compliance has not been independently verified.
+
+## License
+
+Orze’s original code and documentation are available under the [MIT License](LICENSE). The intended-use guidance describes the calculator’s purpose and suitability. The MIT License governs reuse of Orze’s code and documentation.
+
+Orze loads [Bootstrap 4.3.1 CSS](https://github.com/twbs/bootstrap/blob/v4.3.1/LICENSE) and [Moment.js with locales](https://github.com/moment/moment/blob/develop/LICENSE) from external URLs. These libraries are covered by their respective upstream MIT licenses.
