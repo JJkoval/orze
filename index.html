@@ -1,36 +1,147 @@
 <!DOCTYPE html>
-<html lang="pl" dir="ltr">
+<html lang="pl" dir="ltr" data-theme="teal">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-    <link rel="stylesheet" type="text/css" href="css\style.css">
-    <title>Kalkulator orzecznie</title>
+    <!-- Keep the same asset version on every stylesheet and script URL. -->
+    <script src="js/theme.js?v=1"></script>
+    <link rel="stylesheet" href="css/style.css?v=1">
+    <title>Orze – Kalkulator ważności orzeczenia</title>
   </head>
 
   <body>
 
-    <div class="form container">
-      <section class="mb-3" aria-labelledby="intended-use-label">
-        <p id="intended-use-label"><strong>Kalkulator edukacyjny</strong></p>
-        <p>Orze pomocniczo pokazuje, jak obliczać daty ważności orzeczeń psychologicznych kierowców w Polsce. Wynik nie ma charakteru urzędowego. Każdy wynik sprawdź niezależnie inną wiarygodną metodą. Nie wykorzystuj wyniku z Orze do ustalania dat wpisywanych do oficjalnych orzeczeń psychologicznych.</p>
-        <p><a href="https://github.com/jjkoval/orze/blob/master/README.pl.md#przeznaczenie-i-ograniczenia">Przeznaczenie i ograniczenia — dokumentacja Orze</a></p>
-      </section>
-      <form>
-      <div class="form-label-group row">
-        <input class="dataPick col-5" type="date" id="dataUrodzenia" oninput="czyscUr()">
-        <input class="datatxt col-7" type="tel" id="dataUrodzenia-txt" placeholder="D.Ur RRRRMMDD" oninput="zmianaUr()">
+    <main class="page">
+      <header class="page-header">
+        <div class="header-line">
+          <p class="wordmark"><span class="brand-mark" aria-hidden="true"></span>Orze</p>
+          <p class="qualifier">Kalkulator edukacyjny</p>
+          <button type="button" class="info-trigger" id="info-trigger" aria-label="Informacje o kalkulatorze" aria-haspopup="dialog" aria-controls="calculator-info">
+            <span aria-hidden="true">i</span>
+          </button>
+        </div>
+        <h1 tabindex="-1">Kalkulator ważności orzeczenia</h1>
+      </header>
+
+      <div class="calculator">
+        <form class="calculator-form">
+          <fieldset>
+            <legend id="birth-label">Data urodzenia</legend>
+            <div class="date-fields">
+              <div class="date-field">
+                <label id="birth-calendar" for="birth-picker">Kalendarz</label>
+                <button type="button" class="date-trigger" id="birth-picker" data-picker-for="dataUrodzenia" aria-haspopup="dialog" aria-controls="date-picker" aria-labelledby="birth-label birth-calendar birth-value">
+                  <span id="birth-value">Wybierz datę</span><span class="calendar-icon" aria-hidden="true"></span>
+                </button>
+                <input type="hidden" id="dataUrodzenia" oninput="czyscUr()">
+              </div>
+              <div class="date-field">
+                <div class="field-label">
+                  <label id="birth-compact" for="dataUrodzenia-txt">Wpisz datę</label>
+                  <span id="birth-format">RRRRMMDD</span>
+                </div>
+                <input type="tel" id="dataUrodzenia-txt" aria-labelledby="birth-label birth-compact" aria-describedby="birth-format" oninput="zmianaUr()">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend id="exam-label">Data badania</legend>
+            <div class="date-fields">
+              <div class="date-field">
+                <label id="exam-calendar" for="exam-picker">Kalendarz</label>
+                <button type="button" class="date-trigger" id="exam-picker" data-picker-for="dataBadania" aria-haspopup="dialog" aria-controls="date-picker" aria-labelledby="exam-label exam-calendar exam-value">
+                  <span id="exam-value">Wybierz datę</span><span class="calendar-icon" aria-hidden="true"></span>
+                </button>
+                <input type="hidden" id="dataBadania" oninput="czyscBa()">
+              </div>
+              <div class="date-field">
+                <div class="field-label">
+                  <label id="exam-compact" for="dataBadania-txt">Wpisz datę</label>
+                  <span id="exam-format">RRRRMMDD</span>
+                </div>
+                <input type="tel" id="dataBadania-txt" aria-labelledby="exam-label exam-compact" aria-describedby="exam-format" oninput="zmianaBa()">
+              </div>
+            </div>
+          </fieldset>
+
+          <input type="button" class="calculate" onclick="liczOrzeczenie()" value="Licz">
+        </form>
+
+        <section class="result" aria-labelledby="result-heading">
+          <h2 id="result-heading">Data ważności orzeczenia</h2>
+          <div class="result-content">
+            <div id="dataDo" class="result-date" role="status" aria-labelledby="result-heading"></div>
+            <div id="bladDaty" class="result-error" role="status"></div>
+            <span class="result-empty" aria-hidden="true">—</span>
+          </div>
+        </section>
+
+        <section class="guidance" aria-labelledby="intended-use-label">
+          <h2 id="intended-use-label">Przeznaczenie i ograniczenia</h2>
+          <p>Orze pomocniczo pokazuje, jak obliczać daty ważności orzeczeń psychologicznych kierowców w Polsce. Wynik nie ma charakteru urzędowego. Każdy wynik sprawdź niezależnie inną wiarygodną metodą. Nie wykorzystuj wyniku z Orze do ustalania dat wpisywanych do oficjalnych orzeczeń psychologicznych.</p>
+          <a href="https://github.com/jjkoval/orze/blob/master/README.pl.md#przeznaczenie-i-ograniczenia">Przeznaczenie i ograniczenia — dokumentacja Orze</a>
+        </section>
       </div>
-      <div class="form-label-group row">
-        <input class="dataPick col-5" type="date" id="dataBadania" oninput="czyscBa()">
-        <input class="datatxt col-7" type="tel" id="dataBadania-txt" placeholder="D.Ba RRRRMMDD" oninput="zmianaBa()">
-        <input type="button" class="btn btn-primary btn-lg btn-block" onclick="liczOrzeczenie()" value="Licz">
+      <fieldset class="theme-picker" disabled>
+        <legend class="visually-hidden">Motyw kolorystyczny</legend>
+        <div class="theme-options">
+          <label class="theme-choice"><input type="radio" name="theme" value="teal" aria-label="Turkusowy (Teal)"><span class="theme-swatch" data-theme="teal" aria-hidden="true"></span></label>
+          <label class="theme-choice"><input type="radio" name="theme" value="indigo" aria-label="Indygo (Indigo)"><span class="theme-swatch" data-theme="indigo" aria-hidden="true"></span></label>
+          <label class="theme-choice"><input type="radio" name="theme" value="plum" aria-label="Śliwkowy (Plum)"><span class="theme-swatch" data-theme="plum" aria-hidden="true"></span></label>
+          <label class="theme-choice"><input type="radio" name="theme" value="amber" aria-label="Bursztynowy (Amber)"><span class="theme-swatch" data-theme="amber" aria-hidden="true"></span></label>
+          <label class="theme-choice"><input type="radio" name="theme" value="dark" aria-label="Ciemny (Dark)"><span class="theme-swatch" data-theme="dark" aria-hidden="true"></span></label>
+        </div>
+      </fieldset>
+    </main>
+    <dialog class="app-dialog" id="calculator-info" aria-labelledby="intended-use-label">
+      <div class="dialog-panel info-panel">
+        <div class="info-header">
+          <p>Kalkulator edukacyjny</p>
+          <form method="dialog">
+            <button type="submit" class="info-close" aria-label="Zamknij informacje" autofocus><span aria-hidden="true">×</span></button>
+          </form>
+        </div>
       </div>
-      <div class="wynik" id="dataDo"></div>
-      <div id="bladDaty" role="status" class="text-danger"></div>
-    </form>
-  </div>
-    <script src="js/expiry.js"></script>
-    <script src="js/script.js"></script>
+    </dialog>
+    <dialog class="app-dialog" id="date-picker" aria-labelledby="picker-heading">
+      <form class="dialog-panel picker-panel" novalidate>
+        <h2 id="picker-heading" tabindex="-1" autofocus>Wybierz datę</h2>
+        <div id="picker-date-view" class="picker-view">
+          <button type="button" class="picker-year-control" id="picker-year" aria-controls="picker-year-view">Rok <strong></strong></button>
+          <fieldset class="picker-group">
+            <legend>Miesiąc</legend>
+            <div class="picker-options" id="picker-months"></div>
+          </fieldset>
+          <fieldset class="picker-group">
+            <legend>Dzień</legend>
+            <div class="picker-options" id="picker-days"></div>
+          </fieldset>
+          <p id="picker-error" role="status"></p>
+          <div class="picker-actions">
+            <button type="button" id="picker-clear">Wyczyść datę</button>
+            <button type="button" id="picker-cancel">Anuluj</button>
+            <button type="submit" class="picker-confirm">Zatwierdź</button>
+          </div>
+        </div>
+        <section id="picker-year-view" class="picker-view" aria-labelledby="picker-year-range" hidden>
+          <div class="picker-year-navigation">
+            <button type="button" id="picker-year-prev" aria-label="Poprzedni zakres lat">‹</button>
+            <h3 id="picker-year-range" tabindex="-1" aria-live="polite"></h3>
+            <button type="button" id="picker-year-next" aria-label="Następny zakres lat">›</button>
+          </div>
+          <div id="picker-years" class="picker-year-options"></div>
+          <div class="picker-actions">
+            <button type="button" id="picker-year-up">Szerszy zakres</button>
+            <button type="button" id="picker-year-all">Cały zakres</button>
+            <button type="button" id="picker-year-back">Wróć do daty</button>
+          </div>
+        </section>
+      </form>
+    </dialog>
+    <script src="js/expiry.js?v=1"></script>
+    <script src="js/script.js?v=1"></script>
+    <script src="js/date-picker.js?v=1"></script>
+    <script src="js/info-dialog.js?v=1"></script>
   </body>
 </html>

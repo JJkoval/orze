@@ -14,8 +14,8 @@ Poprawność obliczeń i ich zgodność z aktualnymi przepisami nie zostały nie
 
 ## Uruchomienie i obsługa
 
-1. Otwórz plik [index.html](index.html) z lokalnej kopii repozytorium w przeglądarce z włączoną obsługą JavaScript. Obliczenia odbywają się lokalnie. Strona pobiera arkusz stylów Bootstrap przez internet.
-2. Ustaw datę urodzenia i datę badania za pomocą pól wyboru daty przeglądarki lub pól tekstowych w formacie `RRRRMMDD`. Początkowa data badania to bieżąca data w strefie czasowej przeglądarki, a data urodzenia jest o 690 miesięcy kalendarzowych wcześniejsza. Pola wyboru przyjmują daty od `0001-01-01` do `275760-09-13` w granicach obsługiwanych przez przeglądarkę. Pola tekstowe przyjmują lata od 0001 do 9999 i pozostają puste po wybraniu późniejszego roku.
+1. Otwórz plik [index.html](index.html) z lokalnej kopii repozytorium w przeglądarce z włączoną obsługą JavaScript. Kalkulator i jego style wczytują się z lokalnych plików i działają bez połączenia z internetem.
+2. Ustaw datę urodzenia i datę badania za pomocą **Kalendarza** lub pól tekstowych w formacie `RRRRMMDD`. W kalendarzu wybierzesz rok, miesiąc i dzień w zakresie od `0001-01-01` do `275760-09-13`. Pola tekstowe przyjmują lata od 0001 do 9999 i pozostają puste po wybraniu późniejszego roku. Początkowa data badania to bieżąca data w strefie czasowej przeglądarki, a data urodzenia jest o 690 miesięcy kalendarzowych wcześniejsza.
 3. Kliknij **Licz**. Obie daty muszą być poprawne, a data badania nie może być wcześniejsza niż data urodzenia. Jeśli pojawi się komunikat, popraw wskazaną datę i kliknij ponownie **Licz**. Zmiana którejkolwiek daty usuwa poprzedni wynik.
 
 ## Zamierzone zasady ważności
@@ -47,8 +47,12 @@ Orze to statyczna strona w HTML, CSS i JavaScript, która działa bez budowania 
 
 Testy obliczeń uruchomisz z katalogu repozytorium poleceniem `node --test test/expiry.test.cjs`.
 
+### Wersje zasobów
+
+Przy wydaniu ze zmianą arkusza stylów, skryptów lub HTML, który zależy od innej wersji tych plików, zwiększ numer `v` w adresie arkusza i wszystkich pięciu skryptów w pliku [index.html](index.html). Użyj tego samego nowego numeru we wszystkich sześciu adresach i zachowaj względne ścieżki do plików lokalnych. Nie używaj ponownie opublikowanego numeru dla innych treści zasobów.
+
+Przed publikacją otwórz lokalną kopię kalkulatora i sprawdź obliczenia, wybór roku i zmianę motywu. Po publikacji sprawdź, czy serwowany HTML wskazuje nową wersję i czy wszystkie sześć odpowiedzi odpowiada plikom danego wydania. Przeglądarka korzysta z nowych adresów po wczytaniu zaktualizowanego HTML.
+
 ## Licencja
 
 Oryginalny kod i dokumentacja Orze są dostępne na [licencji MIT](LICENSE). Informacje o przeznaczeniu opisują cel kalkulatora i zakres jego przydatności. Zasady ponownego wykorzystania kodu i dokumentacji Orze określa licencja MIT.
-
-Orze wczytuje [arkusz stylów Bootstrap 4.3.1](https://github.com/twbs/bootstrap/blob/v4.3.1/LICENSE) z zewnętrznego adresu. Bootstrap jest dostępny na licencji MIT.

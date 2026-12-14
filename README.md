@@ -14,8 +14,8 @@ The accuracy of the calculations and their compliance with current legislation h
 
 ## Run and use Orze
 
-1. Open [index.html](index.html) from a local copy of the repository in a browser with JavaScript enabled. The calculation runs locally. The page loads Bootstrap styles over the internet.
-2. Set the birth and examination dates using the native date pickers or the compact text fields (`YYYYMMDD`). On startup, the examination defaults to the browser's local date and birth defaults to 690 calendar months earlier. The pickers accept dates from `0001-01-01` through `275760-09-13`, subject to browser control limits. Compact fields accept years 0001 through 9999 and remain blank for later picker years.
+1. Open [index.html](index.html) from a local copy of the repository in a browser with JavaScript enabled. The calculator and its styles load from the local files and work without an internet connection.
+2. Set the birth and examination dates using **Kalendarz** or the compact text fields (`YYYYMMDD`). The Polish picker lets you choose a year, month, and day from `0001-01-01` through `275760-09-13`. Compact fields accept years 0001 through 9999 and remain blank for later picker years. On startup, the examination defaults to the browser's local date and birth defaults to 690 calendar months earlier.
 3. Select **Licz** (Calculate). Both dates must be valid, and the examination cannot be before birth. If the calculator displays a message, correct the indicated date and select **Licz** again. Editing either date clears the previous result.
 
 ## Intended validity rules
@@ -47,8 +47,12 @@ Orze is a static HTML, CSS, and JavaScript page with no build step or backend. [
 
 Run the calendar tests from the repository directory with `node --test test/expiry.test.cjs`.
 
+### Asset versions
+
+When releasing a stylesheet or script change, or an HTML change that depends on a different version of either, increment `v` on the stylesheet and all five script URLs in [index.html](index.html). Use the same new number on all six URLs and keep the query suffixes on the relative local paths. Never reuse a published version number for different asset contents.
+
+Before publishing, open the calculator from a local copy and check that calculation, year selection, and theme switching work. After publishing, check that the served HTML names the new version and that all six versioned responses match the intended release files. The new URLs take effect when the browser loads the updated HTML.
+
 ## License
 
 Orze’s original code and documentation are available under the [MIT License](LICENSE). The intended-use guidance describes the calculator’s purpose and suitability. The MIT License governs reuse of Orze’s code and documentation.
-
-Orze loads the [Bootstrap 4.3.1 stylesheet](https://github.com/twbs/bootstrap/blob/v4.3.1/LICENSE) from an external URL. Bootstrap is available under its upstream MIT license.
